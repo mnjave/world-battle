@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07110d">
+<title>WORLD BATTLE — Every Save Counts</title>
+<style>
+:root{--bg:#060b09;--panel:#0c1511;--panel2:#101d17;--line:#1b3327;--green:#39f5a2;--muted:#8ba397;--white:#effff6}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#123321 0%,#07100c 42%,#050907 100%);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:26px 20px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border:1px solid #287d54;border-radius:13px;display:grid;place-items:center;color:var(--green);font-size:23px;box-shadow:0 0 24px #39f5a222}.brand strong{letter-spacing:2px;font-size:15px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:3px}.pill{border:1px solid #286447;background:#0d2419;color:var(--green);border-radius:99px;padding:8px 12px;font-size:11px;letter-spacing:1px}.hero{margin:25px 0 20px}.eyebrow{color:var(--green);font-size:11px;letter-spacing:3px;font-weight:800}.hero h1{font-size:clamp(34px,7vw,66px);line-height:.98;letter-spacing:-2px;margin:12px 0}.hero h1 span{color:var(--green);text-shadow:0 0 30px #39f5a244}.hero p{color:var(--muted);max-width:560px;line-height:1.6;margin:12px 0 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.stat,.panel{background:linear-gradient(145deg,#101c16,#0a120e);border:1px solid var(--line);border-radius:18px}.stat{padding:17px}.stat label{color:var(--muted);font-size:10px;letter-spacing:1.5px}.stat b{display:block;font-size:clamp(22px,4vw,32px);margin-top:7px;color:var(--green);font-variant-numeric:tabular-nums}.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,.8fr);gap:14px}.panel{padding:18px}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.panel h2{font-size:15px;letter-spacing:1.2px;margin:0}.sub{color:var(--muted);font-size:11px;margin-top:5px}.mapbox{background:#07100c;border:1px solid #172a20;border-radius:14px;overflow:hidden;position:relative;min-height:250px}.mapbox svg{display:block;width:100%;height:auto;min-height:250px}.country{stroke:#20372b;stroke-width:.65;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .2s,filter .2s}.country:hover{stroke:#eafff2;stroke-width:1.2;filter:drop-shadow(0 0 5px #39f5a2)}.maploading{padding:80px 12px;text-align:center;color:var(--muted);font-size:13px}.legend{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:10px;margin-top:13px}.swatch{width:19px;height:8px;border-radius:5px}.selected{margin-top:13px;padding:14px;background:#10251a;border:1px solid #24563c;border-radius:12px;display:none}.selected strong{font-size:14px}.selected b{display:block;color:var(--green);font-size:25px;margin-top:5px}.selected small{color:var(--muted);font-size:10px;letter-spacing:1px}.rank{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #18291f}.rank:last-child{border:0}.num{color:#6f887a;width:24px;font-size:12px}.flag{width:29px;height:29px;border-radius:9px;background:#14271c;display:grid;place-items:center;font-size:12px;color:var(--green)}.countryname{flex:1;font-size:12px;font-weight:650}.score{font-size:12px;color:var(--green);font-weight:800;font-variant-numeric:tabular-nums}.note{margin-top:15px;padding:12px;border-radius:12px;background:#111c16;color:#9ab2a4;font-size:11px;line-height:1.55;border:1px solid #1d3326}.footer{text-align:center;color:#587064;font-size:10px;letter-spacing:1px;margin-top:25px}.error{color:#ffc978;padding:15px;text-align:center;font-size:12px}@media(max-width:760px){.wrap{padding:18px 13px 35px}.layout{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:13px}.panel{padding:13px}.top{margin-bottom:18px}.pill{font-size:9px}.mapbox svg{min-height:180px}}@media(max-width:380px){.stats{grid-template-columns:1fr}.hero h1{letter-spacing:-1px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">◎</div><div><strong>WORLD BATTLE</strong><small>EVERY SAVE COUNTS</small></div></div><div class="pill">● DEMO MODE</div></header>
+<section class="hero"><div class="eyebrow">ONE PLANET · ONE MISSION</div><h1>THE WORLD<br><span>IN ACTION.</span></h1><p>A global rescue leaderboard. Every successful save adds to your country's impact. Explore the map and see the competition.</p></section>
+<section class="stats">
+<div class="stat"><label>TOTAL RESCUES</label><b id="total">—</b></div>
+<div class="stat"><label>PARTICIPATING COUNTRIES</label><b id="participants">—</b></div>
+<div class="stat"><label>TOP COUNTRY</label><b id="leader" style="font-size:20px">—</b></div>
+</section>
+<div class="layout">
+<section class="panel"><div class="panelhead"><div><h2>LIVE WORLD MAP</h2><div class="sub">Select a country to explore its demo score</div></div><span class="pill">GLOBAL</span></div>
+<div class="mapbox" id="map"><div class="maploading">Loading world map…</div></div>
+<div class="legend"><span>LOW ACTIVITY</span><i class="swatch" style="background:#126b50"></i><i class="swatch" style="background:#20b981"></i><i class="swatch" style="background:#39f5a2"></i><span>HIGH ACTIVITY</span><i class="swatch" style="background:#19251f"></i><span>NO DATA</span></div>
+<div class="selected" id="selected"><strong id="selectedName">Country</strong><b id="selectedScore">0</b><small>TOTAL DEMO RESCUES</small></div></section>
+<aside class="panel"><div class="panelhead"><div><h2>🏆 TOP 10 COUNTRIES</h2><div class="sub">Ranked by demo rescue count</div></div></div><div id="leaderboard"></div><div class="note">These are sample numbers to preview the design. No real rescue activity is being reported yet. We'll connect a real database after the site is published.</div></aside>
+</div>
+<div class="footer">WORLD BATTLE · EVERY SAVE COUNTS · BUILT FOR THE PLANET</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/d3-geo@3"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+<script>
+const scores={US:1280,SA:980,KW:870,GB:760,JP:690,BR:620,CA:540,AU:430,IN:390,DE:310,FR:260,EG:190,TR:150,KE:90};
+const names={US:"United States",SA:"Saudi Arabia",KW:"Kuwait",GB:"United Kingdom",JP:"Japan",BR:"Brazil",CA:"Canada",AU:"Australia",IN:"India",DE:"Germany",FR:"France",EG:"Egypt",TR:"Türkiye",KE:"Kenya"};
+const numericToAlpha2={"840":"US","682":"SA","414":"KW","826":"GB","392":"JP","076":"BR","124":"CA","036":"AU","356":"IN","276":"DE","250":"FR","818":"EG","792":"TR","404":"KE"};
+const entries=Object.entries(scores).sort((a,b)=>b[1]-a[1]);
+const total=entries.reduce((s,x)=>s+x[1],0);
+document.getElementById("total").textContent=total.toLocaleString();
+document.getElementById("participants").textContent=entries.length;
+document.getElementById("leader").textContent=names[entries[0][0]];
+document.getElementById("leaderboard").innerHTML=entries.slice(0,10).map(([code,score],i)=>`<div class="rank"><span class="num">#${i+1}</span><span class="flag">${code}</span><span class="countryname">${names[code]||code}</span><span class="score">${score.toLocaleString()}</span></div>`).join("");
+function fillFor(code){const score=scores[code]||0;if(!score)return "#19251f";const intensity=Math.log1p(score)/Math.log1p(Math.max(...Object.values(scores)));return intensity>.75?"#39f5a2":intensity>.4?"#20b981":"#126b50"}
+function showCountry(code){const el=document.getElementById("selected");el.style.display="block";document.getElementById("selectedName").textContent=names[code]||code;document.getElementById("selectedScore").textContent=(scores[code]||0).toLocaleString()}
+async function drawMap(){try{const response=await fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json");if(!response.ok)throw new Error();const world=await response.json();const countries=topojson.feature(world,world.objects.countries);const width=900,height=460;const projection=d3.geoNaturalEarth1().fitSize([width,height],countries);const path=d3.geoPath(projection);const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox",`0 0 ${width} ${height}`);svg.setAttribute("role","img");svg.setAttribute("aria-label","Interactive world map");countries.features.forEach(feature=>{const code=numericToAlpha2[String(feature.id).padStart(3,"0")]||"";const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",path(feature));p.setAttribute("fill",fillFor(code));p.setAttribute("class","country");p.setAttribute("tabindex","0");p.setAttribute("aria-label",names[code]||"Country");p.addEventListener("click",()=>{if(code)showCountry(code)});p.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&code)showCountry(code)});svg.appendChild(p)});const box=document.getElementById("map");box.innerHTML="";box.appendChild(svg)}catch(e){document.getElementById("map").innerHTML='<div class="error">The map could not load. Please check your internet connection and refresh the page.</div>'}}
+drawMap();
+</script>
+</body></html>
